@@ -1,0 +1,9 @@
+{
+  "uuid": "limpid@vladdezhniuk.github.io",
+  "name": "Limpid",
+  "description": "Turns the panel, menus, notifications, the dash and dialogs into clear glass that blurs and bends what is behind it. GTK 4 applications can get glass sidebars and menus to match.",
+  "url": "https://github.com/vladdezhniuk/limpid",
+  "shell-version": ["51"],
+  "settings-schema": "org.gnome.shell.extensions.limpid",
+  "version-name": "1.0.0"
+}

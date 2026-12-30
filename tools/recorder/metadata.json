@@ -1,0 +1,6 @@
+{
+  "uuid": "limpid-recorder@vladdezhniuk.github.io",
+  "name": "Limpid recorder",
+  "description": "Writes down how smooth the animations of the shell are, with the glass and without. For development.",
+  "shell-version": ["51"]
+}

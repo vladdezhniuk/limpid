@@ -1,0 +1,33 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Light style: the same rules, as the drops know by themselves whether the glass below
+ * them is light. What is left are colours that have to be dark here. The strengths of
+ * black are 0.04 for an area, 0.08 for a button or an item and 0.12 for a chosen one.
+ */
+@import url("stylesheet.css");
+
+.limpid-glass-menus .popup-menu-item:checked,
+.limpid-glass-menus .popup-menu-item:active { background-color: rgba(0, 0, 0, 0.08); }
+.limpid-glass-menus .popup-sub-menu { background-color: rgba(0, 0, 0, 0.04); }
+
+.limpid-glass-menus .calendar .calendar-day.calendar-other-month,
+.limpid-glass-menus .calendar .calendar-day.calendar-other-month.calendar-weekend { color: rgba(0, 0, 6, 0.62); }
+.limpid-glass-menus .calendar .calendar-day.calendar-weekend,
+.limpid-glass-menus .calendar .calendar-day-heading,
+.limpid-glass-menus .datemenu-today-button,
+.limpid-glass-menus .datemenu-popover .message .message-header,
+.limpid-glass-menus .datemenu-popover .message .message-header .message-header-content .event-time,
+.limpid-glass-menus .events-button .events-box .events-title,
+.limpid-glass-menus .events-button .events-box .events-list .event-box .event-time,
+.limpid-glass-menus .events-button .events-box .events-list .event-placeholder,
+.limpid-glass-menus .world-clocks-header,
+.limpid-glass-menus .world-clocks-grid .world-clocks-timezone,
+.limpid-glass-menus .weather-box .weather-header-box .weather-header,
+.limpid-glass-notifications .notification-banner .message-header,
+.limpid-glass-notifications .notification-banner .message-header .message-header-content .event-time { color: rgba(0, 0, 6, 0.72); }
+.limpid-glass-menus .datemenu-popover .message:second-in-stack { box-shadow: inset 0 -5px 0 0 rgba(255, 255, 255, 0.45); }
+.limpid-glass-menus .datemenu-popover .message:lower-in-stack { box-shadow: inset 0 -4px 0 0 rgba(255, 255, 255, 0.28); }
+
+.limpid-glass-popups .modal-dialog.close-dialog { background-color: rgba(250, 250, 251, 0.96) !important; }
+.limpid-glass-popups .modal-dialog.close-dialog .modal-dialog-button-box .modal-dialog-button { background-color: rgba(0, 0, 0, 0.08) !important; }
+.limpid-glass-popups .modal-dialog.close-dialog .modal-dialog-button-box .modal-dialog-button:hover { background-color: rgba(0, 0, 0, 0.12) !important; }

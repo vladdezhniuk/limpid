@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Dark style. The shell changes the stylesheet of an extension together with the
+ * style only if there is one for each.
+ */
+@import url("stylesheet.css");

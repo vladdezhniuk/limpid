@@ -1,0 +1,273 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * The glass itself is drawn by glass/lens.js. These rules only take the flat
+ * backgrounds away and say what lies on the glass. The corners are in corners.js,
+ * since the user can change them.
+ *
+ * Every rule starts with the class of a place that can be of glass or not: see
+ * PLACES in extension.js.
+ *
+ * Two properties of our own say what glass/drops.js is to make of glass on the glass:
+ *
+ *   -limpid-drop      a button or a card that is a drop of glass
+ *   -limpid-platter   an item of a list, while the drop that flows from one item to the
+ *                     next is on it
+ *
+ * Their value is one of the grades in drops.js, which knows the colours for dark and for
+ * light glass:
+ *
+ *   0  none
+ *   1  a button or a card
+ *   2  one that stands out: it is chosen, or lies on a drop itself
+ *   3  one in the accent colour
+ *
+ * Where there is no glass to work with, white in one of these strengths stands in for it:
+ * 0.06 for an area, 0.12 for a button or an item, 0.16 for a chosen one and for outlines.
+ *
+ * The shell has a background for every state of a button, and for some states together.
+ * With !important one rule is enough against all of them.
+ */
+
+/* What is of glass has no background of its own. */
+.limpid-glass-panel #panel,
+.limpid-glass-panel #panel:overview,
+.limpid-glass-menus .popup-menu-content,
+.limpid-glass-menus .candidate-popup-content,
+.limpid-glass-menus .quick-toggle-menu,
+.limpid-glass-notifications .notification-banner,
+.limpid-glass-popups .osd-window,
+.limpid-glass-popups .osd-monitor-label,
+.limpid-glass-popups .workspace-switcher,
+.limpid-glass-popups .screenshot-ui-panel,
+.limpid-glass-popups .switcher-list,
+.limpid-glass-popups .tile-preview,
+.limpid-glass-popups .modal-dialog,
+.limpid-glass-overview #overviewGroup #dash .dash-background,
+.limpid-glass-overview .app-folder-dialog {
+  background-color: transparent !important;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Buttons and cards */
+.limpid-glass-menus .quick-toggle,
+.limpid-glass-menus .quick-toggle-has-menu .quick-toggle-menu-button,
+.limpid-glass-menus .quick-settings .icon-button,
+.limpid-glass-menus .quick-toggle-menu .icon-button,
+.limpid-glass-menus .message-list-controls .button,
+.limpid-glass-menus .datemenu-popover .message,
+.limpid-glass-menus .events-button,
+.limpid-glass-menus .world-clocks-button,
+.limpid-glass-menus .weather-button,
+.limpid-glass-popups .modal-dialog StEntry,
+.limpid-glass-popups .modal-dialog .audio-selection-device,
+.limpid-glass-popups .modal-dialog .modal-dialog-button-box .modal-dialog-button,
+.limpid-glass-overview .app-folder-dialog .icon-button,
+.limpid-glass-overview .app-folder-dialog .page-navigation-arrow,
+.limpid-glass-overview .app-folder-dialog .folder-name-container .folder-name-entry {
+  background-color: transparent !important;
+  -limpid-drop: 1;
+}
+/* The cards of the light style have an outline. */
+.limpid-glass-menus .datemenu-popover .message,
+.limpid-glass-menus .events-button,
+.limpid-glass-menus .world-clocks-button,
+.limpid-glass-menus .weather-button { box-shadow: none; }
+
+/* The buttons of a notification lie on a card or a banner. */
+.limpid-glass-menus .datemenu-popover .message-close-button,
+.limpid-glass-menus .datemenu-popover .message-expand-button,
+.limpid-glass-menus .datemenu-popover .message-collapse-button,
+.limpid-glass-menus .datemenu-popover .notification-button,
+.limpid-glass-notifications .notification-banner .message-close-button,
+.limpid-glass-notifications .notification-banner .message-expand-button,
+.limpid-glass-notifications .notification-banner .notification-button {
+  background-color: transparent !important;
+  -limpid-drop: 2;
+}
+
+/* These are drops only while they are hovered or chosen. */
+.limpid-glass-menus .candidate-box,
+.limpid-glass-menus .datemenu-popover .message-media-control,
+.limpid-glass-menus .calendar .calendar-day,
+.limpid-glass-popups .screenshot-ui-type-button,
+.limpid-glass-popups .screenshot-ui-shot-cast-button,
+.limpid-glass-popups .screenshot-ui-show-pointer-button,
+.limpid-glass-popups .switcher-list .item-box,
+.limpid-glass-overview #overviewGroup #dash .show-apps,
+.limpid-glass-overview #overviewGroup #dash .show-apps .overview-icon,
+.limpid-glass-overview #overviewGroup #dash .overview-tile,
+.limpid-glass-overview #overviewGroup #dash .overview-tile .overview-icon,
+.limpid-glass-overview .app-folder-dialog .overview-tile { background-color: transparent !important; }
+.limpid-glass-popups .switcher-list .item-box:highlighted { -limpid-drop: 1; }
+.limpid-glass-panel #panel .panel-button:focus,
+.limpid-glass-panel #panel .panel-button:hover,
+.limpid-glass-panel #panel .panel-button:active,
+.limpid-glass-panel #panel .panel-button:checked,
+.limpid-glass-menus .candidate-box:hover,
+.limpid-glass-menus .datemenu-popover .message-media-control:hover,
+.limpid-glass-menus .calendar .calendar-day:selected,
+.limpid-glass-popups .screenshot-ui-type-button:hover,
+.limpid-glass-popups .screenshot-ui-type-button:checked,
+.limpid-glass-popups .screenshot-ui-shot-cast-button:hover,
+.limpid-glass-popups .screenshot-ui-shot-cast-button:checked,
+.limpid-glass-popups .screenshot-ui-show-pointer-button:hover,
+.limpid-glass-popups .screenshot-ui-show-pointer-button:checked,
+.limpid-glass-popups .switcher-list .item-box:selected,
+.limpid-glass-overview #overviewGroup #dash .show-apps:hover .overview-icon,
+.limpid-glass-overview #overviewGroup #dash .overview-tile:hover .overview-icon,
+.limpid-glass-overview .app-folder-dialog .overview-tile:hover,
+.limpid-glass-overview .app-folder-dialog .overview-tile:selected { -limpid-drop: 2; }
+
+/* What the shell shows in the accent colour */
+.limpid-glass-menus .quick-toggle:checked,
+.limpid-glass-menus .quick-toggle-menu .header .icon.active,
+.limpid-glass-menus .calendar .calendar-day.calendar-today,
+.limpid-glass-menus .candidate-box:selected {
+  background-color: transparent !important;
+  -limpid-drop: 3;
+}
+.limpid-glass-menus .slider { -barlevel-active-background-color: st-lighten(-st-accent-color, 6%); }
+
+/* Lists */
+.limpid-glass-menus .popup-menu-item:hover,
+.limpid-glass-menus .popup-menu-item:selected { background-color: transparent; }
+.limpid-glass-menus .calendar .calendar-day-heading,
+.limpid-glass-menus .calendar .calendar-month-header .calendar-month-label,
+.limpid-glass-menus .calendar .calendar-month-header .pager-button,
+.limpid-glass-menus .datemenu-today-button { background-color: transparent !important; }
+.limpid-glass-menus .popup-menu-item:selected,
+.limpid-glass-menus .calendar .calendar-day:hover,
+.limpid-glass-menus .calendar .calendar-month-header .pager-button:hover,
+.limpid-glass-menus .datemenu-today-button:hover,
+.limpid-glass-menus .datemenu-today-button:active { -limpid-platter: 1; }
+.limpid-glass-menus .calendar .calendar-day.calendar-today:hover { -limpid-platter: 0; }
+.limpid-glass-menus .popup-menu-item:checked,
+.limpid-glass-menus .popup-menu-item:active { background-color: rgba(255, 255, 255, 0.12); }
+.limpid-glass-menus .popup-sub-menu { background-color: rgba(255, 255, 255, 0.06); }
+
+/* The shell draws a ring around what has the keyboard, but only where there is a
+ * background. */
+.limpid-glass-menus .quick-toggle:focus,
+.limpid-glass-menus .quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.limpid-glass-menus .quick-settings .icon-button:focus,
+.limpid-glass-menus .quick-toggle-menu .icon-button:focus,
+.limpid-glass-menus .message-list-controls .button:focus,
+.limpid-glass-menus .datemenu-popover .message:focus,
+.limpid-glass-menus .events-button:focus,
+.limpid-glass-menus .world-clocks-button:focus,
+.limpid-glass-menus .weather-button:focus,
+.limpid-glass-menus .calendar .calendar-day:focus,
+.limpid-glass-menus .calendar .calendar-month-header .pager-button:focus,
+.limpid-glass-menus .datemenu-today-button:focus,
+.limpid-glass-popups .screenshot-ui-type-button:focus,
+.limpid-glass-popups .screenshot-ui-shot-cast-button:focus,
+.limpid-glass-popups .screenshot-ui-show-pointer-button:focus,
+.limpid-glass-popups .modal-dialog StEntry:focus,
+.limpid-glass-popups .modal-dialog .audio-selection-device:focus,
+.limpid-glass-popups .modal-dialog .modal-dialog-button-box .modal-dialog-button:focus,
+.limpid-glass-overview .app-folder-dialog .icon-button:focus,
+.limpid-glass-overview .app-folder-dialog .overview-tile:focus,
+.limpid-glass-overview .app-folder-dialog .folder-name-container .folder-name-entry:focus { background-color: rgba(255, 255, 255, 0.02) !important; }
+
+/* Panel */
+.limpid-glass-panel #panel,
+.limpid-glass-panel #panel:overview { height: 2.7em; }
+.limpid-glass-panel #panelLeft { margin-left: 8px; }
+.limpid-glass-panel #panelRight { margin-right: 8px; }
+.limpid-glass-panel #panel .panel-button { color: #ffffff; }
+.limpid-glass-panel #panel .panel-button#panelActivities .workspace-dot { background-color: #ffffff; }
+.limpid-glass-panel #panel .panel-button:focus,
+.limpid-glass-panel #panel .panel-button:hover,
+.limpid-glass-panel #panel .panel-button:active,
+.limpid-glass-panel #panel .panel-button:checked { box-shadow: none !important; }
+/* The shell highlights only the text of the clock, not the dot beside it. */
+.limpid-glass-panel #panel .panel-button.clock-display { border: 3px solid transparent !important; }
+.limpid-glass-panel #panel .panel-button.clock-display .clock { border-width: 0; box-shadow: none !important; }
+
+/* Calendar and notifications */
+
+/* The days of other months are pale, and the picture behind them can be bright. */
+.limpid-glass-menus .calendar .calendar-day.calendar-other-month,
+.limpid-glass-menus .calendar .calendar-day.calendar-other-month.calendar-weekend { color: rgba(255, 255, 255, 0.62); }
+/* Captions have a grey that was chosen for a dark card. On glass it has to follow what is
+ * behind. */
+.limpid-glass-menus .calendar .calendar-day.calendar-weekend,
+.limpid-glass-menus .calendar .calendar-day-heading,
+.limpid-glass-menus .datemenu-today-button,
+.limpid-glass-menus .datemenu-popover .message .message-header,
+.limpid-glass-menus .datemenu-popover .message .message-header .message-header-content .event-time,
+.limpid-glass-menus .events-button .events-box .events-title,
+.limpid-glass-menus .events-button .events-box .events-list .event-box .event-time,
+.limpid-glass-menus .events-button .events-box .events-list .event-placeholder,
+.limpid-glass-menus .world-clocks-header,
+.limpid-glass-menus .world-clocks-grid .world-clocks-timezone,
+.limpid-glass-menus .weather-box .weather-header-box .weather-header,
+.limpid-glass-notifications .notification-banner .message-header,
+.limpid-glass-notifications .notification-banner .message-header .message-header-content .event-time { color: rgba(255, 255, 255, 0.72); }
+/* Of the lower cards in a stack only the lip below the card above is drawn:
+ * a whole card would show through that one. */
+.limpid-glass-menus .datemenu-popover .message:second-in-stack,
+.limpid-glass-menus .datemenu-popover .message:lower-in-stack {
+  -limpid-drop: 0;
+  box-shadow: inset 0 -5px 0 0 rgba(255, 255, 255, 0.12);
+}
+.limpid-glass-menus .datemenu-popover .message:lower-in-stack { box-shadow: inset 0 -4px 0 0 rgba(255, 255, 255, 0.06); }
+
+/* Popups */
+.limpid-glass-popups .osd-monitor-label { color: #ffffff; }
+.limpid-glass-popups .tile-preview { border: none; }
+.limpid-glass-popups .screenshot-ui-shot-cast-container { background-color: rgba(255, 255, 255, 0.06); }
+.limpid-glass-popups .screenshot-ui-shot-cast-button:checked { color: #ffffff; }
+/* This one sticks out of the panel, so there is no glass behind it to work with. */
+.limpid-glass-popups .screenshot-ui-close-button {
+  background-color: rgba(120, 120, 135, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+/* This one lies inside the window that hangs, where there is no glass. */
+.limpid-glass-popups .modal-dialog.close-dialog { background-color: rgba(46, 46, 51, 0.96) !important; }
+.limpid-glass-popups .modal-dialog.close-dialog .modal-dialog-button-box .modal-dialog-button { background-color: rgba(255, 255, 255, 0.12) !important; }
+.limpid-glass-popups .modal-dialog.close-dialog .modal-dialog-button-box .modal-dialog-button:hover { background-color: rgba(255, 255, 255, 0.16) !important; }
+
+/* Overview. Most of it lies on the blurred wallpaper, see glass/wallpaper.js, where there
+ * is nothing for a lens to bend. */
+.limpid-glass-overview #overviewGroup { background-color: transparent; }
+.limpid-glass-overview .search-entry,
+.limpid-glass-overview .search-section-content {
+  background-gradient-direction: vertical;
+  background-color: rgba(255, 255, 255, 0.12);
+  background-gradient-end: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.limpid-glass-overview .search-entry:hover,
+.limpid-glass-overview .search-entry:focus {
+  background-color: rgba(255, 255, 255, 0.16);
+  background-gradient-end: rgba(255, 255, 255, 0.12);
+}
+.limpid-glass-overview .overview-tile.app-folder { background-color: rgba(255, 255, 255, 0.06); }
+.limpid-glass-overview .page-navigation-arrow,
+.limpid-glass-overview .page-navigation-arrow:active,
+.limpid-glass-overview .overview-tile:hover,
+.limpid-glass-overview .grid-search-result:hover,
+.limpid-glass-overview .list-search-result:hover,
+.limpid-glass-overview .search-provider-icon:hover { background-color: rgba(255, 255, 255, 0.12); }
+.limpid-glass-overview .page-navigation-arrow:hover,
+.limpid-glass-overview .overview-tile:active,
+.limpid-glass-overview .overview-tile:active:hover,
+.limpid-glass-overview .overview-tile:selected,
+.limpid-glass-overview .overview-tile:checked,
+.limpid-glass-overview .grid-search-result:active,
+.limpid-glass-overview .grid-search-result:selected,
+.limpid-glass-overview .list-search-result:active,
+.limpid-glass-overview .list-search-result:active:hover,
+.limpid-glass-overview .list-search-result:selected,
+.limpid-glass-overview .list-search-result:checked,
+.limpid-glass-overview .search-provider-icon:active,
+.limpid-glass-overview .search-provider-icon:active:hover,
+.limpid-glass-overview .search-provider-icon:selected,
+.limpid-glass-overview .search-provider-icon:checked { background-color: rgba(255, 255, 255, 0.16); }
+.limpid-glass-overview .dash-label,
+.limpid-glass-overview .window-caption {
+  background-color: rgba(34, 34, 40, 0.78);
+  border-color: rgba(255, 255, 255, 0.16);
+}

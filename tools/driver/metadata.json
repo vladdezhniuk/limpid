@@ -1,0 +1,6 @@
+{
+  "uuid": "limpid-driver@vladdezhniuk.github.io",
+  "name": "Limpid test driver",
+  "description": "Opens each surface in a headless shell and takes a picture. Never install it.",
+  "shell-version": ["51"]
+}

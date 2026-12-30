@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<schemalist>
+  <schema id="org.gnome.shell.extensions.limpid"
+          path="/org/gnome/shell/extensions/limpid/">
+    <key name="transparency" type="i">
+      <range min="0" max="100"/>
+      <default>65</default>
+      <summary>How clear the glass is</summary>
+      <description>0 is frosted, 100 is clear.</description>
+    </key>
+    <key name="refraction" type="i">
+      <range min="0" max="100"/>
+      <default>50</default>
+      <summary>How strongly the rim bends the light</summary>
+      <description>0 is flat glass, 50 is as designed.</description>
+    </key>
+    <key name="roundness" type="i">
+      <range min="0" max="100"/>
+      <default>100</default>
+      <summary>How round the corners are</summary>
+      <description>0 is almost square, 100 is as designed.</description>
+    </key>
+    <key name="popup-speed" type="i">
+      <range min="0" max="100"/>
+      <default>50</default>
+      <summary>How fast menus, notifications, dialogs and other popups open</summary>
+      <description>0 is five times slower than usual, 50 is as usual, 100 is five times faster.</description>
+    </key>
+    <key name="hover-speed" type="i">
+      <range min="0" max="100"/>
+      <default>50</default>
+      <summary>How fast a button lights up under the pointer</summary>
+      <description>0 is five times slower than usual, 50 is as usual, 100 is five times faster.</description>
+    </key>
+
+    <key name="glass-panel" type="b">
+      <default>true</default>
+      <summary>Glass on the panel</summary>
+    </key>
+    <key name="glass-menus" type="b">
+      <default>true</default>
+      <summary>Glass on menus, quick settings and the calendar</summary>
+    </key>
+    <key name="glass-notifications" type="b">
+      <default>true</default>
+      <summary>Glass on notification banners</summary>
+    </key>
+    <key name="glass-popups" type="b">
+      <default>true</default>
+      <summary>Glass on dialogs, switchers and other popups</summary>
+    </key>
+    <key name="glass-overview" type="b">
+      <default>true</default>
+      <summary>Glass in the overview</summary>
+    </key>
+    <key name="glass-applications" type="b">
+      <default>false</default>
+      <summary>Glass on sidebars and menus of GTK 4 applications</summary>
+      <description>Adds a style to the GTK 4 settings of the user.</description>
+    </key>
+  </schema>
+</schemalist>

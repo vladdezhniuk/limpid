@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * See-through sidebars and menus for GTK 4 applications. The glass itself comes
+ * from the shell extension, which puts it behind the window or the menu.
+ */
+
+/* Menus. The glass is a plain rectangle, so the arrow goes. */
+popover > contents {
+  background-color: color-mix(in srgb, var(--popover-bg-color, @theme_bg_color) 50%, transparent);
+}
+popover > arrow { background: none; border: none; }
+
+/* Sidebars.
+ *
+ * A window can only be see-through if its own background is, and CSS cannot ask
+ * whether a window has a sidebar. So the background moves from the window to
+ * what is in it. A libadwaita window keeps its contents under
+ *
+ *     window > dialog-host > widget > widget
+ *
+ * and some applications wrap them further. The rules follow these wrappers down
+ * to a split view, and give an opaque background to anything else they meet, except
+ * for tooltips and menus: these are in the window only as far as CSS is concerned.
+ */
+
+/* Only libadwaita sets --dim-opacity, to more than a half. So its windows get an
+ * opacity below zero, that is none, and all others stay as opaque as they were. */
+window.background {
+  background-color: rgb(from @theme_bg_color r g b / calc(1 - 2 * var(--dim-opacity, 0%)));
+}
+
+window.background > *:not(tooltip):not(popover):not(dialog-host):not(.titlebar),
+window.background > dialog-host > widget > widget > *:not(tooltip):not(popover):not(navigation-split-view):not(overlay-split-view):not(toastoverlay):not(widget),
+window.background > dialog-host > widget > widget > toastoverlay > *:not(tooltip):not(popover):not(navigation-split-view):not(overlay-split-view),
+window.background > dialog-host > widget > widget > widget > *:not(tooltip):not(popover):not(toastoverlay),
+window.background > dialog-host > widget > widget > widget > toastoverlay > *:not(tooltip):not(popover):not(taboverview),
+window.background > dialog-host > widget > widget > widget > toastoverlay > taboverview > *:not(tooltip):not(popover):not(widget),
+window.background > dialog-host > widget > widget > widget > toastoverlay > taboverview > widget > *:not(tooltip):not(popover):not(overlay-split-view),
+navigation-split-view > *:not(tooltip):not(popover):not(.sidebar-pane),
+overlay-split-view > .content-pane,
+/* In a narrow window the panes lie over each other and lose their names. */
+overlay-split-view > widget:not(.sidebar-pane):not(.content-pane) > * {
+  background-color: var(--window-bg-color);
+}
+
+/* The glass lies under the start of a window only: a sidebar at its end stays opaque. */
+window.background > dialog-host > widget > widget > navigation-split-view > .sidebar-pane:not(.end),
+window.background > dialog-host > widget > widget > overlay-split-view > .sidebar-pane:not(.end),
+window.background > dialog-host > widget > widget > toastoverlay > navigation-split-view > .sidebar-pane:not(.end),
+window.background > dialog-host > widget > widget > toastoverlay > overlay-split-view > .sidebar-pane:not(.end),
+window.background > dialog-host > widget > widget > widget > toastoverlay > taboverview > widget > overlay-split-view > .sidebar-pane:not(.end) {
+  background-color: color-mix(in srgb, var(--sidebar-bg-color) 20%, transparent);
+}
+
+/* An inactive window steps back, as on macOS. */
+window.background > dialog-host > widget > widget > navigation-split-view > .sidebar-pane:not(.end):backdrop,
+window.background > dialog-host > widget > widget > overlay-split-view > .sidebar-pane:not(.end):backdrop,
+window.background > dialog-host > widget > widget > toastoverlay > navigation-split-view > .sidebar-pane:not(.end):backdrop,
+window.background > dialog-host > widget > widget > toastoverlay > overlay-split-view > .sidebar-pane:not(.end):backdrop,
+window.background > dialog-host > widget > widget > widget > toastoverlay > taboverview > widget > overlay-split-view > .sidebar-pane:not(.end):backdrop {
+  background-color: color-mix(in srgb, var(--sidebar-backdrop-color) 45%, transparent);
+}
